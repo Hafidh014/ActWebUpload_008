@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Web Upload</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #ffe6ff;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: white;
+            width: 420px;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        h2 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #666;
+        }
+
+        .file-box {
+            border: 2px dashed #fb4ffe;
+            padding: 25px;
+            border-radius: 10px;
+            background: #fff5ff;
+            margin-top: 20px;
+        }
+
+        input[type="file"] {
+            margin-top: 10px;
+        }
+
+        #preview {
+            width: 220px;
+            margin-top: 20px;
+            border-radius: 10px;
+            border: 2px solid #fb4ffe;
+            display: none;
+            object-fit: cover;
+        }
+
+        input[type="submit"] {
+            background: #fb4ffe;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 20px;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        input[type="submit"]:hover {
+            opacity: 0.8;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            color: #fb4ffe;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Web Upload</h2>
+
+    <p>Silakan pilih gambar untuk diunggah</p>
+
+    <form action="uploads.php" method="post" enctype="multipart/form-data">
+
+        <div class="file-box">
+
+            <input 
+                type="file" 
+                name="fileToUpload" 
+                id="fileToUpload"
+                accept="image/*"
+                required
+                onchange="previewImage(event)"
+            >
+
+            <br>
+
+            <!-- Preview Gambar -->
+            <img 
+                id="preview"
+                src=""
+                alt="Preview Gambar"
+            >
+
+        </div>
+
+        <input type="submit" value="Unggah File" name="submit">
+
+    </form>
+
+    <a href="uploads.php">Lihat File Upload</a>
+
+</div>
+
+<script>
+
+function previewImage(event) {
+
+    const preview = document.getElementById("preview");
+
+    const file = event.target.files[0];
+
+    if(file){
+
+        preview.src = URL.createObjectURL(file);
+
+        preview.style.display = "block";
+    }
+}
+
+</script>
+
+</body>
+</html>
